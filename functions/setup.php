@@ -245,6 +245,10 @@ class StarterSite extends Site
 	{
 		// $options['autoescape'] = true;
 
+		// Template Twig compilati in cache (vendor/timber/timber/cache/twig), ricompilati se il .twig cambia
+		$options['cache'] = true;
+		$options['auto_reload'] = true;
+
 		return $options;
 	}
 }
