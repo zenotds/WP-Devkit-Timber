@@ -23,10 +23,8 @@
 @import "../../node_modules/swiper/modules/effect-fade" layer(components);
 @import "./plugins/swiper" layer(components);
 
-/* vLitejs player */
-@import "../../node_modules/vlitejs/dist/vlite.css" layer(components);
-@import "../../node_modules/vlitejs/dist/plugins/volume-bar.css" layer(components);
-@import "./plugins/vlite" layer(components);
+/* Video.js 10 player (la skin porta il suo CSS nello shadow DOM; JS in dev/js/videojs.js) */
+@import "./plugins/videojs" layer(components);
 
 /* VenoBox lightbox */
 @import "../../node_modules/venobox/dist/venobox.min.css" layer(components);

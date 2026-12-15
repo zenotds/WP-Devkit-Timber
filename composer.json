@@ -1,6 +1,6 @@
 {
 	"name": "zenotds/wp_composer",
-	"version": "8.1.1",
+	"version": "8.2.0",
 	"description": "Composer for WP Devkit",
 	"type": "wordpress-theme",
 	"license": "MIT",

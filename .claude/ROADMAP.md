@@ -7,6 +7,8 @@ Le misure qui sotto sono aggiornate alla v8.0.
 
 ## 1. Code splitting del bundle JS
 
+> Dalla v8.2 il player video (Video.js 10) è già un bundle a parte, caricato solo dove serve: vLite non è più nel bundle principale. I totali qui sotto sono precedenti.
+
 **Perché.** Il bundle è **367 KB min / 122 KB gzip** e viene caricato su ogni pagina, anche
 su una di solo testo. Il codice del tema è 6.6 KB: tutto il resto è libreria.
 
@@ -15,7 +17,6 @@ su una di solo testo. Il codice del tema è 6.6 KB: tutto il resto è libreria.
 | gsap + ScrollTrigger | 111.6 |
 | swiper | 93.4 |
 | alpinejs | 45.5 |
-| vlitejs | 29.7 |
 | @alpinejs/focus | 24.9 |
 | lenis | 17.9 |
 | venobox | 16.7 |
@@ -30,8 +31,6 @@ WP 6.5+). Stima: ~40 KB gzip iniziali.
 - `import("swiper/modules")` sul barrel **disattiva il tree-shaking**: 83 KB invece di ~20.
   Vanno importati i singoli moduli (`swiper/modules/navigation`, …).
 - VenoBox deve girare **dopo** Swiper (ripulisce le `.venobox` dalle slide clonate dal loop).
-- vLite va caricata **una volta sola** e memoizzata: la doppia `registerProvider` fa re-throw
-  e lascia i player morti.
 - `[data-loop]` sta sul wrapper di ogni modulo flexible, quindi GSAP si caricherebbe quasi sempre.
   Il guadagno vero su GSAP arriva solo sostituendo i reveal con scroll-driven animations CSS
   (`animation-timeline: view()`), che è un cambio di resa da valutare a parte.

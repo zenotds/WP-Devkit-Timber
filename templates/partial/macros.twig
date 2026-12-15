@@ -6,15 +6,36 @@
 	{{ tavif.image(image, options) }}
 {% endmacro %}
 
-{# Self-hosted MP4. options: poster, title, class, visual (hero marker), background (muted + loop + no PiP) #}
+{# Self-hosted MP4 (Video.js 10, dev/js/videojs.js). options: poster, title, class, visual, background (muted + loop + no PiP) #}
+{# visual: video di sfondo nativo (autoplay muto in loop, niente player né JS), con .visual-video per il parallax #}
 {% macro mp4(src, options = {}) %}
 	{% set config = { poster: null, title: null, class: '', visual: false, background: false }|merge(options) %}
-	{# poster anche nativo: il browser lo dipinge subito (LCP), senza aspettare l'init vLite #}
-	<video class="player {{ config.class }}" {{ config.visual ? 'data-visual' }} {% if config.title %} data-title="{{ config.title }}" {% endif %} src="{{ src }}" {% if config.poster %} poster="{{ config.poster }}" data-poster="{{ config.poster }}" {% endif %} playsinline preload="metadata" {{ config.background ? 'muted loop disablepictureinpicture' }}></video>
+	{% if config.visual %}
+		<video class="visual-video {{ config.class }}" src="{{ src }}" {% if config.poster %} poster="{{ config.poster }}" {% endif %} autoplay muted loop playsinline disablepictureinpicture preload="auto"></video>
+	{% else %}
+		<video-player class="player block w-full {{ config.class }}" {% if config.poster %} poster="{{ config.poster }}" {% endif %} {% if config.title %} content-title="{{ config.title }}" {% endif %}>
+			<video-skin class="block w-full aspect-video">
+				{# poster anche nativo: il browser lo dipinge subito (LCP), prima che il player carichi #}
+				<video src="{{ src }}" {% if config.poster %} poster="{{ config.poster }}" {% endif %} playsinline preload="metadata" {{ config.background ? 'muted loop disablepictureinpicture' }}></video>
+			</video-skin>
+		</video-player>
+	{% endif %}
 {% endmacro %}
 
 {# YouTube/Vimeo embed (see |video_provider, |video_id). options: poster, class, visual #}
+{# preload="none": niente iframe/API/cookie del servizio né la sua UI prima del play, quindi serve sempre un poster: senza, la miniatura del servizio (video_thumb) #}
 {% macro embed(provider, id, options = {}) %}
 	{% set config = { poster: null, class: '', visual: false }|merge(options) %}
-	<div class="player {{ config.class }}" {{ config.visual ? 'data-visual' }} data-provider="{{ provider }}" data-{{ provider }}-id="{{ id }}" {% if config.poster %} data-poster="{{ config.poster }}" {% endif %}></div>
+	{% set media = provider == 'vimeo' ? 'vimeo-video' : 'youtube-video' %}
+	{% set src = provider == 'vimeo' ? 'https://vimeo.com/' ~ id : id %}
+	{% if config.visual %}
+		<{{ media }} class="visual-video {{ config.class }}" src="{{ src }}" autoplay muted loop playsinline></{{ media }}>
+	{% else %}
+		{% set poster = config.poster ?: video_thumb(provider, id) %}
+		<video-player class="player block w-full {{ config.class }}" {% if poster %} poster="{{ poster }}" {% endif %}>
+			<video-skin class="block w-full aspect-video">
+				<{{ media }} src="{{ src }}" preload="none" playsinline></{{ media }}>
+			</video-skin>
+		</video-player>
+	{% endif %}
 {% endmacro %}

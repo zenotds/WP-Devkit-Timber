@@ -81,6 +81,33 @@ function extend_twig($twig)
 		return null;
 	}));
 
+	// YouTube/Vimeo thumbnail, the embed() poster when none is set (cached 30 days)
+	$twig->addFunction(new Twig\TwigFunction('video_thumb', function ($provider, $id) {
+		if (!$provider || !$id) {
+			return null;
+		}
+		$key = "video_thumb_{$provider}_{$id}";
+		$thumb = get_transient($key);
+		if ($thumb !== false) {
+			return $thumb;
+		}
+
+		$thumb = '';
+		if ($provider === 'youtube') {
+			// maxresdefault doesn't exist for every video: fall back to hqdefault (always there)
+			$max = "https://i.ytimg.com/vi/{$id}/maxresdefault.jpg";
+			$res = wp_remote_head($max, ['timeout' => 3]);
+			$thumb = wp_remote_retrieve_response_code($res) === 200 ? $max : "https://i.ytimg.com/vi/{$id}/hqdefault.jpg";
+		}
+		if ($provider === 'vimeo') {
+			$res = wp_remote_get("https://vimeo.com/api/oembed.json?url=https://vimeo.com/{$id}&width=1280", ['timeout' => 3]);
+			$thumb = json_decode(wp_remote_retrieve_body($res), true)['thumbnail_url'] ?? '';
+		}
+
+		set_transient($key, $thumb, $thumb ? MONTH_IN_SECONDS : HOUR_IN_SECONDS);
+		return $thumb;
+	}));
+
 	// Sort array of objects/arrays by key (supports PostQuery)
 	$twig->addFilter(new Twig\TwigFilter('sortby', function ($array, $key, $order = 'asc') {
 		if ($array instanceof Timber\PostQuery) {

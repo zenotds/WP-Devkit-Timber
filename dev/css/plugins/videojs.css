@@ -1,0 +1,9 @@
+/* Video.js 10 — skin di default, solo variabili pubbliche (docs: "Customize skins") */
+video-player {
+	--media-accent-color: var(--color-accent);
+	--media-accent-text-color: white;
+	--media-border-color: transparent;
+	/* angoli gestiti dal contenitore (overflow-clip) */
+	--media-border-radius: 0;
+	--media-object-fit: cover;
+}

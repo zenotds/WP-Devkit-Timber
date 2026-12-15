@@ -9,4 +9,4 @@ https://example.com
 Software: Built with [Timber](https://timber.github.io/docs/)
 Coded by: Nome Cognome
 CMS: WordPress
-Tools: esbuild, tailwind, alpine, gsap, swiperjs, vlitejs, venobox
+Tools: esbuild, tailwind, alpine, gsap, swiperjs, videojs, venobox

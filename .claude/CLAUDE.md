@@ -1,4 +1,4 @@
-# Framework di sviluppo — WP DevKit Timber v8.1 (Zeno / Bizen)
+# Framework di sviluppo — WP DevKit Timber v8.2 (Zeno / Bizen)
 
 Base **riutilizzabile** per temi WordPress + ACF Pro + Timber 2 + Tailwind 4.
 Distillata da temi di produzione.
@@ -255,16 +255,16 @@ Procedura di installazione in `library/README.md`.
   collapse). Eventi window tra componenti (`$dispatch('popup')` + `x-on:popup.window`).
 - `scripts.js`: init con `safeInit('Nome', fn)` (try/catch isolato + log), `reducedMotion` rispettato
   globalmente (Lenis/reveals/parallax non partono), hook SOLO via data-attribute o classi:
-  `[data-loop]` (reveal), `[data-parallax]`, `[data-visual]` (video sfondo), `[data-countup]`,
+  `[data-loop]` (reveal), `[data-parallax]`, `[data-countup]`,
   `[data-typ]` (redirect CF7), `.media-slider` (+`data-per-view`), `.posts-slider`,
   `.popup-trigger` / `a[href$="#popup"]`.
 - Reveal: trigger per-elemento con skip above-the-fold (niente flash al reload) — non tornare a
   `ScrollTrigger.batch`.
 - **Bundle caricato UNA volta sola** (solo `functions/enqueue.php`, `async defer`): niente tag
-  manuali in head.twig/footer.twig. Doppio load = doppia init vLite/Swiper (provider re-throw,
-  dots desync).
+  manuali in head.twig/footer.twig. Doppio load = doppia init Swiper (dots desync).
 - Librerie standard: GSAP+ScrollTrigger, Lenis, Swiper, MixItUp(+multifilter, per i filtri archivio),
-  vLitejs (+youtube/vimeo/volume/mobile), VenoBox, CountUp. `custom/custom.js`: Autohide,
+  Video.js 10 (bundle separato `videojs.min.js`, caricato da `initVideoPlayers()` solo se c'è un
+  `<video-player>`/embed; skin in shadow DOM, stile solo via variabili `--media-*`), VenoBox, CountUp. `custom/custom.js`: Autohide,
   HoverIntent, Sticky sono opt-in (importare solo ciò che serve); **`SmoothScroll` no**, è il
   fallback di accessibilità che `initAnchors()` chiama quando Lenis è spento per
   `prefers-reduced-motion` — senza, gli anchor perdono l'offset dell'header sticky proprio per chi

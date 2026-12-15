@@ -17,17 +17,7 @@ import {
 	Pagination
 } from "swiper/modules";
 import VenoBox from "venobox/src/venobox.esm.js";
-import Vlitejs from "vlitejs";
-import VlitejsMobile from "vlitejs/plugins/mobile";
-import VlitejsVolume from "vlitejs/plugins/volume-bar";
-import VlitejsVimeo from "vlitejs/providers/vimeo";
-import VlitejsYoutube from "vlitejs/providers/youtube";
 import { SmoothScroll } from "./custom/custom";
-
-Vlitejs.registerProvider("youtube", VlitejsYoutube);
-Vlitejs.registerProvider("vimeo", VlitejsVimeo);
-Vlitejs.registerPlugin("volume", VlitejsVolume);
-Vlitejs.registerPlugin("mobile", VlitejsMobile);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -70,12 +60,6 @@ function safeInit(name, initFunction) {
 	} catch (err) {
 		error(`❌ Failed to initialize ${name}:`, err);
 	}
-}
-
-// vLite's YT/Vimeo providers mount by element id, so each needs a unique one
-let playerSeq = 0;
-function ensurePlayerId(el) {
-	if (!el.id) el.id = `vplayer-${++playerSeq}`;
 }
 
 // Init functions
@@ -173,7 +157,7 @@ function initParallax() {
 	if (reducedMotion) return;
 
 	for (const wrap of document.querySelectorAll("[data-parallax]")) {
-		// picture for images, .visual-video for vLite players
+		// picture for images, .visual-video for background videos (macro visual)
 		const media = wrap.querySelector("picture, .visual-video");
 		if (!media) continue;
 
@@ -218,62 +202,15 @@ function initVenoBox() {
 	});
 }
 
-// vLitejs players — see macros mp4() and embed() for the expected markup
+// Video.js (dev/js/videojs.js, ~100 KB gz) only on pages with a player or a
+// background embed: same path and ?ver as this script
+const videoJsSrc = document.currentScript?.src.replace("scripts.min.js", "videojs.min.js");
 function initVideoPlayers() {
-	const players = document.querySelectorAll(".player:not([data-visual])");
-
-	for (const el of players) {
-		const { title, provider, poster } = el.dataset;
-
-		const config = {
-			options: {
-				controls: true,
-				playsinline: true,
-				poster: poster || null,
-			},
-			plugins: ["volume", "mobile"],
-		};
-		if (provider) {
-			ensurePlayerId(el);
-			config.provider = provider;
-		}
-
-		try {
-			new Vlitejs(el, config);
-			log(`🎥 Player initialized: ${title || "Untitled"}`);
-		} catch (err) {
-			error(`Failed to initialize player:`, err);
-		}
-	}
-}
-
-// Video di sfondo [data-visual]: autoplay muto in loop, senza controlli
-function initVisualPlayers() {
-	for (const el of document.querySelectorAll(".player[data-visual]")) {
-		const { title, provider, poster } = el.dataset;
-
-		const config = {
-			options: {
-				autoplay: true,
-				muted: true,
-				loop: true,
-				playsinline: true,
-				controls: false,
-				poster: poster || null,
-			},
-			onReady: () => log(`🎥 Visual player initialized: ${title || "Untitled"}`),
-		};
-		if (provider) {
-			ensurePlayerId(el);
-			config.provider = provider;
-		}
-
-		try {
-			new Vlitejs(el, config);
-		} catch (err) {
-			error(`Failed to initialize visual player:`, err);
-		}
-	}
+	if (!videoJsSrc || !document.querySelector("video-player, youtube-video, vimeo-video")) return;
+	const script = document.createElement("script");
+	script.src = videoJsSrc;
+	script.async = true;
+	document.head.append(script);
 }
 
 function initSwiper() {
@@ -446,7 +383,6 @@ ready(() => {
 	safeInit("Parallax", initParallax);
 	safeInit("VenoBox", initVenoBox);
 	safeInit("Video Players", initVideoPlayers);
-	safeInit("Visual Players", initVisualPlayers);
 	safeInit("Popup Triggers", initPopupTriggers);
 	safeInit("Form Redirects", initFormRedirects);
 

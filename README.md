@@ -92,7 +92,7 @@ partial PHP modulari e `base.twig` a blocchi. Tutti i partial sono opzionali.
 [Alpine.js](https://alpinejs.dev/) (stato UI),
 [GSAP](https://greensock.com/gsap/) (animazioni),
 [Swiper](https://swiperjs.com/) (caroselli),
-[vLitejs](https://vlite.js.org/) (video MP4/YouTube/Vimeo),
+[Video.js 10](https://videojs.org/) (video MP4/YouTube/Vimeo, bundle a parte caricato solo dove c'è un player),
 [VenoBox](https://veno.es/venobox/) (lightbox),
 [CountUp.js](https://inorganik.github.io/countUp.js/) (contatori),
 [Lenis](https://lenis.darkroom.engineering/) (smooth scroll).
@@ -156,7 +156,14 @@ griglia attorno alla chiamata e deve dire il vero, perché è ciò su cui il bro
 candidato. Sulle immagini lazy la macro antepone `auto`, così i browser che lo supportano misurano la
 larghezza reale e usano `sizes` solo come riserva. `ratio` croppa lato server e serve solo dove il
 rapporto dell'originale è lontano da come viene mostrato: di norma il taglio lo fa `object-cover`.
-Le macro `mp4()` ed `embed()` producono il markup video per vLitejs.
+Le macro `mp4()` ed `embed()` producono il markup video per Video.js 10 (`<video-player>` +
+`<video-skin>`). Il player sta in `dev/js/videojs.js`, un bundle separato (~100 KB gzip) che
+`scripts.js` carica solo se la pagina contiene un player. Gli embed YouTube/Vimeo usano
+`preload="none"`: nessun iframe, API, cookie o UI del servizio prima del play. Il poster è quello
+passato alla macro oppure, se manca, la miniatura del servizio (`video_thumb()`, in cache 30 giorni).
+Con `visual: true` la macro produce un video di sfondo senza player (autoplay muto in loop), con
+`.visual-video` per il parallax. Stile della skin solo tramite le variabili pubbliche
+(`dev/css/plugins/videojs.css`).
 
 Per ciò che non può essere un `<picture>` — il poster di un video, uno sfondo CSS, un segnaposto
 sfocato — c'è un solo filtro:
@@ -376,7 +383,20 @@ Incluso un config Biome che gestisce la sintassi Tailwind 4.
 
 ## 📝 Changelog
 
-### v8.1 — Timber AVIF 7, icone SVG, go-live (corrente)
+### v8.2 — Video.js 10 (corrente)
+
+- 🎥 Video.js 10 al posto di vLitejs per MP4, YouTube e Vimeo: player a custom element
+  (`<video-player>` + `<video-skin>`), stile tramite le variabili `--media-*` in `plugins/videojs.css`
+- ⚡ Player in un bundle separato (`videojs.min.js`, ~109 KB gzip), caricato da `scripts.js` solo se la
+  pagina contiene un player
+- 🔒 Embed YouTube/Vimeo con `preload="none"`: nessun iframe, API o cookie del servizio prima del play
+- 🖼️ `video_thumb()`: senza poster, gli embed usano la miniatura del servizio (in cache 30 giorni)
+- 🎞️ `visual: true` produce un video di sfondo senza player, con `.visual-video` per il parallax
+- ⚠️ Le macro `mp4()` ed `embed()` si chiamano come prima, ma cambia il markup: CSS o JS di progetto
+  agganciati a `.v-vlite`, `.v-*`, `data-visual` o `data-provider` vanno rivisti
+- 📦 Dipendenze npm aggiornate
+
+### v8.1 — Timber AVIF 7, icone SVG, go-live
 
 - 🖼️ Timber AVIF passa da file copiato nel tema (`functions/avif.php`, 6.0) a pacchetto Composer:
   `zenotds/timber-avif` `^7.0` dal repository GitHub, avviato con `TimberAVIF\Plugin::load()`
