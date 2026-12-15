@@ -47,6 +47,7 @@ Node.js 22+, PHP 8.3+, Composer, WordPress 7.0+
 |---|---|---|
 | `npm run dev` | `watch` | Watch + BrowserSync, rebuild incrementale |
 | `npm run build` | `prod` | Build minificata + bump di versione in `style.css` |
+| `npm run dist` | | Build + `dist/<tema>-<versione>.zip` da caricare in WordPress, senza sorgenti |
 | `npm run make:module -- <slug> "<Titolo>"` | | Scaffold di un modulo flexible |
 | `npm run make:block -- <slug> "<Titolo>"` | | Scaffold di un blocco Gutenberg |
 | `npm run make:icons [-- stili...]` | | Icone Font Awesome in `assets/icons/` (vedi Icone) |
@@ -383,7 +384,18 @@ Incluso un config Biome che gestisce la sintassi Tailwind 4.
 
 ## 📝 Changelog
 
-### v8.2 — Video.js 10 (corrente)
+### v8.3 — Zip di distribuzione (corrente)
+
+- 📦 `npm run dist`: build di produzione + `dist/<tema>-<versione>.zip`, da caricare in Aspetto → Temi →
+  Aggiungi → Carica tema. Dentro solo ciò che serve a runtime, `vendor/` e icone comprese; le
+  esclusioni stanno in `dev/make-dist.mjs`
+- ⚠️ La cartella del tema deve avere lo stesso nome in locale e sul server, altrimenti WordPress ne
+  installa un secondo. Il caricamento sostituisce tutta la cartella: i gruppi ACF modificati in
+  produzione vanno riportati prima in `acf-json/`
+- 🐛 `npm run build` esce con un codice di errore quando la build fallisce (prima usciva con 0)
+- 🔒 Timber 2.6.0 e Twig 3.31.1: chiudono le vulnerabilità segnalate da `composer audit`
+
+### v8.2 — Video.js 10
 
 - 🎥 Video.js 10 al posto di vLitejs per MP4, YouTube e Vimeo: player a custom element
   (`<video-player>` + `<video-skin>`), stile tramite le variabili `--media-*` in `plugins/videojs.css`

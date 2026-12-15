@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a3f5744c32bef52d98a4037533b62e2a",
+    "content-hash": "4ed9e580cf779f8b91d4df8dbef63a87",
     "packages": [
         {
             "name": "symfony/deprecation-contracts",
@@ -75,8 +75,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:34+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -159,21 +158,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00",
-            "published-time": "2026-04-26T14:44:50+00:00"
+            "time": "2026-04-10T16:19:22+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
-            "version": "v1.43.3",
+            "version": "v1.44.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-mbstring.git",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/122889ed24dc000165bcbfd77ec412f15cbdfc6a",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a",
+                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/405fab322b57b5de45db8af1b1ef00d2190c8637",
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637",
                 "shasum": ""
             },
             "require": {
@@ -225,7 +223,7 @@
                 "shim"
             ],
             "support": {
-                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.43.3"
+                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.44.1"
             },
             "funding": [
                 {
@@ -245,24 +243,24 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-28T09:35:49+00:00",
-            "published-time": "2026-10-28T10:07:45+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "timber/timber",
-            "version": "v2.5.1",
+            "version": "v2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/timber/timber.git",
-                "reference": "b91d24b9d76b44e49a345d2844ed5dfc21b118a0"
+                "reference": "85025a74e0249190f93750a8c1e88f9c41cd95f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/timber/timber/zipball/b91d24b9d76b44e49a345d2844ed5dfc21b118a0",
-                "reference": "b91d24b9d76b44e49a345d2844ed5dfc21b118a0",
+                "url": "https://api.github.com/repos/timber/timber/zipball/85025a74e0249190f93750a8c1e88f9c41cd95f1",
+                "reference": "85025a74e0249190f93750a8c1e88f9c41cd95f1",
                 "shasum": ""
             },
             "require": {
+                "ext-xmlreader": "*",
                 "php": "^8.2",
                 "twig/twig": "^3.27"
             },
@@ -316,23 +314,27 @@
             "authors": [
                 {
                     "name": "Erik van der Bas",
-                    "email": "erik@basedonline.nl",
-                    "homepage": "https://basedonline.nl"
+                    "email": "erik@studiolemon.nl",
+                    "homepage": "https://studiolemon.nl",
+                    "role": "Maintainer"
                 },
                 {
                     "name": "Lukas Gächter",
                     "email": "lukas.gaechter@mind.ch",
-                    "homepage": "https://www.mind.ch"
+                    "homepage": "https://www.mind.ch",
+                    "role": "Maintainer"
                 },
                 {
                     "name": "Nicolas Lemoine",
                     "email": "nico@n5s.dev",
-                    "homepage": "https://n5s.dev"
+                    "homepage": "https://n5s.dev",
+                    "role": "Maintainer"
                 },
                 {
                     "name": "Jared Novack",
                     "email": "jared@upstatement.com",
-                    "homepage": "https://upstatement.com"
+                    "homepage": "https://upstatement.com",
+                    "role": "Original creator"
                 },
                 {
                     "name": "Timber Community",
@@ -363,21 +365,20 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-05-29T14:43:04+00:00",
-            "published-time": "2026-05-29T14:45:02+00:00"
+            "time": "2026-12-11T15:31:51+00:00"
         },
         {
             "name": "twig/twig",
-            "version": "v3.30.0",
+            "version": "v3.31.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "8c737079b726af72ff8ef3c595be9f6a810ea1ef"
+                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8c737079b726af72ff8ef3c595be9f6a810ea1ef",
-                "reference": "8c737079b726af72ff8ef3c595be9f6a810ea1ef",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
+                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
                 "shasum": ""
             },
             "require": {
@@ -432,7 +433,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.30.0"
+                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
             },
             "funding": [
                 {
@@ -444,8 +445,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T13:20:01+00:00",
-            "published-time": "2026-09-25T13:20:14+00:00"
+            "time": "2026-11-24T12:48:40+00:00"
         },
         {
             "name": "zenotds/timber-avif",
@@ -497,5 +497,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }

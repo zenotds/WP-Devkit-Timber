@@ -344,6 +344,7 @@ async function build() {
 		console.log(`⏱️  Total build time: ${chalk.green(`${totalBuildTime}s`)}`);
 	} catch (error) {
 		console.error(`🚨 Build failed:`, error);
+		process.exitCode = 1;
 	}
 }
 
