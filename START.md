@@ -7,7 +7,7 @@
 
 ## 1. Identità del tema
 
-- [ ] `style.css` → `Theme Name`, `Description`, `Version: 1.0d0`
+- [ ] `style.css` → `Theme Name`, `Description`, `Version: 1.0v0`
 - [ ] Rinomina la cartella del tema (slug progetto)
 - [ ] `humans.txt` → dati progetto
 - [ ] `functions/config.php` → `THEME_NAMESPACE` (default `theme`) col prefisso del progetto

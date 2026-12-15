@@ -47,7 +47,7 @@ Node.js 22+, PHP 8.3+, Composer, WordPress 7.0+
 |---|---|---|
 | `npm run dev` | `watch` | Watch + BrowserSync, rebuild incrementale |
 | `npm run build` | `prod` | Build minificata + bump di versione in `style.css` |
-| `npm run dist` | | Build + `dist/<tema>-<versione>.zip` da caricare in WordPress, senza sorgenti |
+| `npm run dist` | | `dist/<tema>-<versione>.zip` della versione corrente, da caricare in WordPress (dopo `build`) |
 | `npm run make:module -- <slug> "<Titolo>"` | | Scaffold di un modulo flexible |
 | `npm run make:block -- <slug> "<Titolo>"` | | Scaffold di un blocco Gutenberg |
 | `npm run make:icons [-- stili...]` | | Icone Font Awesome in `assets/icons/` (vedi Icone) |
@@ -384,7 +384,15 @@ Incluso un config Biome che gestisce la sintassi Tailwind 4.
 
 ## 📝 Changelog
 
-### v8.3 — Zip di distribuzione (corrente)
+### v8.3.1 (corrente)
+
+- 🐛 `npm run dist` impacchetta la versione corrente: non compila più e non cambia la versione. Prima si
+  lancia `npm run build`; se in `assets/` c'è una build di sviluppo (`watch`) si ferma
+- 🐛 Esclusa dallo zip la cache Twig di Timber (`vendor/timber/timber/cache`): si rigenera sul server
+- 🔢 Versione del tema sempre `1.0vN`, anche in sviluppo: WordPress confronta solo il numero finale, quindi
+  ripartire da 1 passando da `d` a `v` risultava un downgrade
+
+### v8.3 — Zip di distribuzione
 
 - 📦 `npm run dist`: build di produzione + `dist/<tema>-<versione>.zip`, da caricare in Aspetto → Temi →
   Aggiungi → Carica tema. Dentro solo ciò che serve a runtime, `vendor/` e icone comprese; le

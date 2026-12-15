@@ -78,7 +78,8 @@ Ogni valore da cambiare a inizio progetto ha UN punto di modifica (checklist com
 ## Build
 
 - `npm run watch` (dev + BrowserSync) / `npm run build` (prod: minify + bump versione in style.css).
-- `npm run dist`: build + `dist/<cartella-tema>-<versione>.zip` da caricare in admin. Esclusioni in
+- `npm run dist`: `dist/<cartella-tema>-<versione>.zip` della versione corrente, da caricare in admin.
+  Non compila e non cambia versione: prima `npm run build`. Esclusioni in
   `dev/make-dist.mjs`; ciò che non è elencato lì entra nello zip.
 - Entrypoint per convenzione: ogni `.js` top-level in `dev/js/` e ogni `.css` top-level in `dev/css/`
   diventa un bundle `assets/{js,css}/<nome>.min.*`. Un file in più = un bundle in più.
