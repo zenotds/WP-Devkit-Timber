@@ -13,12 +13,14 @@
 	{% if config.visual %}
 		<video class="visual-video {{ config.class }}" src="{{ src }}" {% if config.poster %} poster="{{ config.poster }}" {% endif %} autoplay muted loop playsinline disablepictureinpicture preload="auto"></video>
 	{% else %}
-		<video-player class="player block w-full {{ config.class }}" {% if config.poster %} poster="{{ config.poster }}" {% endif %} {% if config.title %} content-title="{{ config.title }}" {% endif %}>
-			<video-skin class="block w-full aspect-video">
-				{# poster anche nativo: il browser lo dipinge subito (LCP), prima che il player carichi #}
-				<video src="{{ src }}" {% if config.poster %} poster="{{ config.poster }}" {% endif %} playsinline preload="metadata" {{ config.background ? 'muted loop disablepictureinpicture' }}></video>
-			</video-skin>
-		</video-player>
+		<media-i18n>
+			<video-player class="player block w-full {{ config.class }}" {% if config.poster %} poster="{{ config.poster }}" {% endif %} {% if config.title %} content-title="{{ config.title }}" {% endif %}>
+				<video-skin class="block w-full aspect-video">
+					{# poster anche nativo: il browser lo dipinge subito (LCP), prima che il player carichi #}
+					<video src="{{ src }}" {% if config.poster %} poster="{{ config.poster }}" {% endif %} playsinline preload="metadata" {{ config.background ? 'muted loop disablepictureinpicture' }}></video>
+				</video-skin>
+			</video-player>
+		</media-i18n>
 	{% endif %}
 {% endmacro %}
 
@@ -32,10 +34,12 @@
 		<{{ media }} class="visual-video {{ config.class }}" src="{{ src }}" autoplay muted loop playsinline></{{ media }}>
 	{% else %}
 		{% set poster = config.poster ?: video_thumb(provider, id) %}
-		<video-player class="player block w-full {{ config.class }}" {% if poster %} poster="{{ poster }}" {% endif %}>
-			<video-skin class="block w-full aspect-video">
-				<{{ media }} src="{{ src }}" preload="none" playsinline></{{ media }}>
-			</video-skin>
-		</video-player>
+		<media-i18n>
+			<video-player class="player block w-full {{ config.class }}" {% if poster %} poster="{{ poster }}" {% endif %}>
+				<video-skin class="block w-full aspect-video">
+					<{{ media }} src="{{ src }}" preload="none" playsinline></{{ media }}>
+				</video-skin>
+			</video-player>
+		</media-i18n>
 	{% endif %}
 {% endmacro %}

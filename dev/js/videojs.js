@@ -1,5 +1,8 @@
 // Video.js 10: custom element auto-registrati, vedi macro mp4() ed embed().
-// Bundle separato (~100 KB gz), caricato da scripts.js solo se la pagina contiene un player.
+// Bundle separato (~150 KB gz), caricato da scripts.js solo se la pagina contiene un player.
+// Testi del player nella lingua della pagina (<media-i18n> nelle macro); l'italiano è registrato subito, le altre lingue si caricano da sole
+import "@videojs/html/i18n/locales/it/register";
+import "@videojs/html/i18n";
 import "@videojs/html/video/player";
 import "@videojs/html/video/skin";
 import "@videojs/html/media/youtube-video";
@@ -12,8 +15,8 @@ hideAbout.replaceSync(`
 	.media-context-menu-about,
 	.media-context-menu-separator:has(+ .media-context-menu-about) { display: none; }
 `);
-customElements.whenDefined("video-skin").then(() => {
-	for (const skin of document.querySelectorAll("video-skin")) {
-		skin.shadowRoot?.adoptedStyleSheets.push(hideAbout);
-	}
-});
+// All'apertura del menu e non all'avvio: vale anche per i player aggiunti dopo
+document.addEventListener("contextmenu", (event) => {
+	const sheets = event.target.closest?.("video-skin")?.shadowRoot?.adoptedStyleSheets;
+	if (sheets && !sheets.includes(hideAbout)) sheets.push(hideAbout);
+}, true);

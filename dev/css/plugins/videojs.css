@@ -1,4 +1,8 @@
 /* Video.js 10 — skin di default, solo variabili pubbliche (docs: "Customize skins") */
+media-i18n {
+	display: contents;
+}
+
 video-player {
 	--media-accent-color: var(--color-accent);
 	--media-accent-text-color: white;

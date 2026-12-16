@@ -202,7 +202,7 @@ function initVenoBox() {
 	});
 }
 
-// Video.js (dev/js/videojs.js, ~100 KB gz) only on pages with a player or a
+// Video.js (dev/js/videojs.js, ~150 KB gz) only on pages with a player or a
 // background embed: same path and ?ver as this script
 const videoJsSrc = document.currentScript?.src.replace("scripts.min.js", "videojs.min.js");
 function initVideoPlayers() {

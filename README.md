@@ -158,13 +158,18 @@ candidato. Sulle immagini lazy la macro antepone `auto`, così i browser che lo 
 larghezza reale e usano `sizes` solo come riserva. `ratio` croppa lato server e serve solo dove il
 rapporto dell'originale è lontano da come viene mostrato: di norma il taglio lo fa `object-cover`.
 Le macro `mp4()` ed `embed()` producono il markup video per Video.js 10 (`<video-player>` +
-`<video-skin>`). Il player sta in `dev/js/videojs.js`, un bundle separato (~100 KB gzip) che
+`<video-skin>`). Il player sta in `dev/js/videojs.js`, un bundle separato (~150 KB gzip) che
 `scripts.js` carica solo se la pagina contiene un player. Gli embed YouTube/Vimeo usano
 `preload="none"`: nessun iframe, API, cookie o UI del servizio prima del play. Il poster è quello
 passato alla macro oppure, se manca, la miniatura del servizio (`video_thumb()`, in cache 30 giorni).
 Con `visual: true` la macro produce un video di sfondo senza player (autoplay muto in loop), con
 `.visual-video` per il parallax. Stile della skin solo tramite le variabili pubbliche
 (`dev/css/plugins/videojs.css`).
+
+I testi del player seguono `<html lang>`: le macro avvolgono il player in `<media-i18n>`, il provider
+ufficiale di Video.js, con oltre 50 lingue pronte e niente da configurare. L'italiano è registrato
+subito in `dev/js/videojs.js`; per evitare un attimo di inglese al primo caricamento in un'altra lingua,
+aggiungere lì il suo import `@videojs/html/i18n/locales/<lingua>/register`.
 
 Per ciò che non può essere un `<picture>` — il poster di un video, uno sfondo CSS, un segnaposto
 sfocato — c'è un solo filtro:
@@ -384,7 +389,13 @@ Incluso un config Biome che gestisce la sintassi Tailwind 4.
 
 ## 📝 Changelog
 
-### v8.3.2 (corrente)
+### v8.4 — Player nella lingua del sito (corrente)
+
+- 🌍 Etichette e menu di Video.js tradotti secondo `<html lang>`: `<media-i18n>` nelle macro `mp4()` ed
+  `embed()`, italiano registrato subito. Il bundle del player passa da ~109 a ~156 KB gzip
+- 🐛 La voce "Video.js vX.Y" del menu contestuale è nascosta anche nei player aggiunti dopo il caricamento
+
+### v8.3.2
 
 - 🧹 Rimosso `@tailwindcss/typography`: nessun template usava `prose`, i testi ricchi passano da `typo-r`
 

@@ -1,4 +1,4 @@
-# Framework di sviluppo — WP DevKit Timber v8.3 (Zeno / Bizen)
+# Framework di sviluppo — WP DevKit Timber v8.4 (Zeno / Bizen)
 
 Base **riutilizzabile** per temi WordPress + ACF Pro + Timber 2 + Tailwind 4.
 Distillata da temi di produzione.
@@ -267,7 +267,7 @@ Procedura di installazione in `library/README.md`.
   manuali in head.twig/footer.twig. Doppio load = doppia init Swiper (dots desync).
 - Librerie standard: GSAP+ScrollTrigger, Lenis, Swiper, MixItUp(+multifilter, per i filtri archivio),
   Video.js 10 (bundle separato `videojs.min.js`, caricato da `initVideoPlayers()` solo se c'è un
-  `<video-player>`/embed; skin in shadow DOM, stile solo via variabili `--media-*`), VenoBox, CountUp. `custom/custom.js`: Autohide,
+  `<video-player>`/embed; skin in shadow DOM, stile solo via variabili `--media-*`; testi nella lingua di `<html lang>` tramite `<media-i18n>` nelle macro), VenoBox, CountUp. `custom/custom.js`: Autohide,
   HoverIntent, Sticky sono opt-in (importare solo ciò che serve); **`SmoothScroll` no**, è il
   fallback di accessibilità che `initAnchors()` chiama quando Lenis è spento per
   `prefers-reduced-motion` — senza, gli anchor perdono l'offset dell'header sticky proprio per chi
