@@ -384,7 +384,11 @@ Incluso un config Biome che gestisce la sintassi Tailwind 4.
 
 ## 📝 Changelog
 
-### v8.3.1 (corrente)
+### v8.3.2 (corrente)
+
+- 🧹 Rimosso `@tailwindcss/typography`: nessun template usava `prose`, i testi ricchi passano da `typo-r`
+
+### v8.3.1
 
 - 🐛 `npm run dist` impacchetta la versione corrente: non compila più e non cambia la versione. Prima si
   lancia `npm run build`; se in `assets/` c'è una build di sviluppo (`watch`) si ferma

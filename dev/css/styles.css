@@ -86,5 +86,4 @@
 }
 
 /* Tailwind plugins */
-@plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/forms";

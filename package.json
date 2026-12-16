@@ -1,6 +1,6 @@
 {
 	"name": "@zenotds/wp_devkit",
-	"version": "8.3.1",
+	"version": "8.3.2",
 	"description": "Zeno's WP DevKit",
 	"scripts": {
 		"postinstall": "[ -e ../../../wp-config.php ] && ln -sf ../../../wp-config.php ./wp-config.php || echo 'wp-config.php non trovato (devkit standalone): symlink saltato'",
@@ -33,7 +33,6 @@
 		"@alpinejs/collapse": "^3.17.6",
 		"@alpinejs/focus": "^3.17.6",
 		"@tailwindcss/forms": "^0.5.11",
-		"@tailwindcss/typography": "^0.5.20",
 		"@videojs/html": "^10.9.0",
 		"@videojs/vimeo-video": "^10.9.0",
 		"@videojs/youtube-video": "^10.9.0",
